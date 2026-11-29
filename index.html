@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="sr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f3e9">
+  <meta name="description" content="Nova ekipa za više igre i radosti u Beogradu. Opuštena okupljanja za ljude koji žele da se povežu.">
+  <title>ajde.rs — Za više „ajde“ u životu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #f6f3e9;
+      --ink: #20231f;
+      --green: #c9db9a;
+      --blue: #c6dce5;
+      --red: #df634b;
+      --pink: #f0c4c6;
+      --line: rgba(32, 35, 31, .22);
+      --serif: "Fraunces", Georgia, serif;
+      --sans: "DM Sans", sans-serif;
+      --hand: "Caveat", cursive;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background-color: var(--paper);
+      background-image: radial-gradient(rgba(32,35,31,.1) .65px, transparent .65px);
+      background-size: 7px 7px;
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    button { color: inherit; font: inherit; }
+    .wrap { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+    .topbar {
+      height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+    .wordmark { display: inline-flex; align-items: center; gap: 7px; text-decoration: none; font-size: 27px; font-weight: 700; letter-spacing: 0; }
+    .wordmark span { color: var(--red); }
+    .logo-sheep { display: block; width: 44px; height: 44px; object-fit: contain; transform: rotate(-4deg); }
+    .nav { display: flex; align-items: center; gap: 30px; font-size: 13px; }
+    .nav a { text-decoration: none; }
+    .nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+    .lang-toggle {
+      border: 1px solid var(--ink); background: transparent; padding: 8px 11px;
+      border-radius: 2px; font-size: 11px; font-weight: 700; cursor: pointer;
+      transition: background .2s, color .2s;
+    }
+    .lang-toggle:hover { background: var(--ink); color: var(--paper); }
+    .hero {
+      min-height: 610px;
+      display: grid;
+      grid-template-columns: 1.03fr .97fr;
+      align-items: center;
+      gap: 48px;
+      padding-block: 74px 85px;
+      position: relative;
+    }
+    .eyebrow { font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; font-weight: 700; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      max-width: 580px; margin: 20px 0 23px;
+      font-family: var(--serif); font-size: clamp(58px, 7.3vw, 94px);
+      line-height: .96; font-weight: 500; letter-spacing: 0;
+    }
+    h1 em { color: var(--red); font-weight: 500; }
+    .hero-copy { max-width: 450px; font-size: 16px; line-height: 1.7; }
+    .hero-actions { display: flex; align-items: center; gap: 18px; margin-top: 28px; }
+    .button {
+      display: inline-flex; min-height: 47px; align-items: center; justify-content: center; gap: 12px;
+      padding: 0 18px; border: 1px solid var(--ink); border-radius: 2px;
+      background: var(--ink); color: var(--paper); text-decoration: none;
+      font-size: 12px; font-weight: 700; transition: transform .2s, background .2s;
+    }
+    .button:hover { transform: translateY(-2px); background: var(--red); border-color: var(--red); }
+    .button svg { width: 15px; height: 15px; }
+    .text-link { font-size: 12px; font-weight: 600; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+    .hand-note { font-family: var(--hand); font-size: 25px; line-height: 1; }
+    .hero-note { position: absolute; bottom: 56px; left: 44%; transform: rotate(-8deg); color: var(--red); }
+    .hero-art { position: relative; min-height: 425px; }
+    .photo {
+      position: absolute; overflow: hidden; border: 7px solid var(--paper);
+      box-shadow: 0 2px 8px rgba(32,35,31,.12);
+    }
+    .photo img { width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(.88); }
+    .photo-main { width: 62%; height: 325px; right: 9%; top: 26px; transform: rotate(3deg); }
+    .photo-small { width: 47%; height: 205px; left: 2%; bottom: 5px; transform: rotate(-6deg); }
+    .photo-detail { width: 31%; height: 135px; right: 1%; bottom: 8px; transform: rotate(5deg); }
+    .art-star { position: absolute; right: 7%; top: -15px; color: var(--red); font-size: 36px; transform: rotate(12deg); }
+    .art-note { position: absolute; right: 1%; top: 118px; z-index: 3; color: var(--red); transform: rotate(9deg); }
+    .manifesto {
+      background: var(--green); padding: 68px 24px 73px; text-align: center; position: relative;
+    }
+    .manifesto:before, .manifesto:after { content: ""; position: absolute; width: 45px; height: 1px; background: var(--ink); top: 50%; }
+    .manifesto:before { left: 8%; transform: rotate(25deg); }
+    .manifesto:after { right: 8%; transform: rotate(-25deg); }
+    .manifesto blockquote { max-width: 770px; margin: 16px auto 0; font: 500 clamp(34px, 5vw, 58px)/1.06 var(--serif); }
+    .section { padding-block: 104px; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 28px; margin-bottom: 42px; }
+    .section-heading h2 { max-width: 600px; margin: 10px 0 0; font: 500 clamp(39px, 5vw, 58px)/1.04 var(--serif); }
+    .section-heading p { max-width: 310px; margin-bottom: 4px; font-size: 13px; line-height: 1.7; }
+    .mission { display: grid; grid-template-columns: 1fr 1fr; gap: 75px; align-items: center; }
+    .mission-copy { max-width: 510px; font-size: 17px; line-height: 1.8; }
+    .mission-stamp {
+      display: grid; place-items: center; min-height: 330px; background: var(--blue);
+      position: relative; transform: rotate(1deg);
+    }
+    .mission-stamp:before { content: ""; position: absolute; inset: 14px; border: 1px dashed rgba(32,35,31,.46); }
+    .mission-stamp p { max-width: 360px; margin: 0; padding: 30px; text-align: center; font: 500 37px/1.1 var(--serif); }
+    .mission-stamp .hand-note { position: absolute; right: 20px; bottom: 16px; color: var(--red); transform: rotate(-9deg); }
+    .values { background: #e7e5d8; padding-block: 95px 102px; }
+    .value-grid { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+    .value { min-height: 180px; padding: 22px 20px 19px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .value-number { color: var(--red); font-size: 11px; font-weight: 700; }
+    .value h3 { margin: 23px 0 8px; font: 500 25px/1 var(--serif); }
+    .value p { margin: 0; max-width: 220px; font-size: 12px; line-height: 1.6; }
+    .founders { display: grid; grid-template-columns: .9fr 1.1fr; gap: 76px; align-items: center; }
+    .founder-image { height: 430px; position: relative; background: var(--pink); transform: rotate(-2deg); }
+    .founder-image img { width: 100%; height: 100%; object-fit: cover; object-position: 70% 72%; display: block; }
+    .founder-image .hand-note { position: absolute; right: -23px; bottom: 17px; padding: 9px 14px; background: var(--green); transform: rotate(5deg); }
+    .founder-copy h2 { margin: 12px 0 22px; font: 500 clamp(40px, 5vw, 60px)/1 var(--serif); }
+    .founder-copy p { font-size: 15px; line-height: 1.85; }
+    .founder-names { display: flex; gap: 10px; margin-top: 23px; }
+    .founder-names span { padding: 8px 12px; border: 1px solid var(--ink); border-radius: 50%; font: 600 18px var(--hand); }
+    .faq-section { background: var(--blue); padding-block: 95px 102px; }
+    .faq-layout { display: grid; grid-template-columns: .8fr 1.2fr; gap: 76px; }
+    .faq-intro h2 { margin: 10px 0 18px; font: 500 clamp(43px, 5vw, 61px)/.98 var(--serif); }
+    .faq-intro p { max-width: 280px; font-size: 14px; line-height: 1.7; }
+    .faq-item { border-top: 1px solid rgba(32,35,31,.45); }
+    .faq-item:last-child { border-bottom: 1px solid rgba(32,35,31,.45); }
+    .faq-question {
+      width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 20px;
+      padding: 19px 0; text-align: left; border: 0; background: transparent; cursor: pointer;
+      font: 500 22px/1.25 var(--serif);
+    }
+    .faq-question span:last-child { font: 400 24px var(--sans); transition: transform .2s; }
+    .faq-question[aria-expanded="true"] span:last-child { transform: rotate(45deg); }
+    .faq-answer { max-width: 570px; padding: 0 28px 20px 0; font-size: 13px; line-height: 1.75; }
+    .faq-answer[hidden] { display: none; }
+    .closing { padding-block: 81px; text-align: center; }
+    .closing h2 { max-width: 690px; margin: 13px auto 25px; font: 500 clamp(45px, 7vw, 77px)/.99 var(--serif); }
+    .closing p { max-width: 470px; margin: 0 auto 25px; font-size: 14px; line-height: 1.7; }
+    footer { border-top: 1px solid var(--line); padding-block: 22px; font-size: 11px; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .footer-note { font-family: var(--hand); font-size: 20px; }
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 36px, 560px); }
+      .topbar { height: 66px; }
+      .nav { gap: 14px; }
+      .nav a { display: none; }
+      .hero { display: flex; flex-direction: column; align-items: stretch; gap: 30px; padding-block: 61px 63px; }
+      h1 { font-size: clamp(58px, 16vw, 82px); }
+      .hero-copy { font-size: 15px; }
+      .hero-art { min-height: 360px; margin-inline: -2px; }
+      .photo-main { height: 270px; width: 65%; right: 7%; }
+      .photo-small { width: 48%; height: 170px; }
+      .photo-detail { height: 115px; }
+      .art-note { top: 99px; right: -2%; }
+      .hero-note { bottom: 27px; left: auto; right: 4%; }
+      .manifesto { padding-block: 55px 60px; }
+      .manifesto:before { left: 4%; }
+      .manifesto:after { right: 4%; }
+      .section { padding-block: 73px; }
+      .section-heading { align-items: start; flex-direction: column; gap: 15px; margin-bottom: 28px; }
+      .mission, .founders, .faq-layout { grid-template-columns: 1fr; gap: 35px; }
+      .mission-stamp { min-height: 260px; }
+      .mission-stamp p { font-size: 31px; }
+      .values { padding-block: 72px; }
+      .value-grid { grid-template-columns: repeat(2, 1fr); }
+      .value { min-height: 168px; padding: 18px 13px; }
+      .value h3 { margin-top: 20px; font-size: 22px; }
+      .founder-image { height: 330px; margin-inline: 8px 15px; }
+      .founder-copy { order: -1; }
+      .faq-section { padding-block: 72px; }
+      .faq-layout { gap: 20px; }
+      .faq-question { font-size: 20px; }
+      .closing { padding-block: 70px; }
+      .footer-inner { align-items: flex-start; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <header class="topbar wrap">
+    <a class="wordmark" href="#top" aria-label="ajde.rs početak">
+      <img class="logo-sheep" src="logo.ovcica.png" alt="" aria-hidden="true">
+      ajde<span>.</span>rs
+    </a>
+    <nav class="nav" aria-label="Glavna navigacija">
+      <a href="#o-nama" data-sr="Ko smo" data-en="Our story">Ko smo</a>
+      <a href="#vrednosti" data-sr="Naše vrednosti" data-en="Our values">Naše vrednosti</a>
+      <a href="#pitanja" data-sr="Pitanja" data-en="FAQ">Pitanja</a>
+      <button class="lang-toggle" type="button" aria-label="Switch to English">EN</button>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-content">
+        <div class="eyebrow" data-sr="Nova ekipa · Beograd" data-en="New people · Belgrade">Nova ekipa · Beograd</div>
+        <h1 id="hero-title" data-sr="Za više <em>„ajde“</em> u životu." data-en="More <em>“let’s”</em> in life.">Za više <em>„ajde“</em> u životu.</h1>
+        <p class="hero-copy" data-sr="Opuštena okupljanja za radoznale ljude koji žele više igre, smeha i novih poznanstava. Slobodno dođi samostalno. Mi ćemo te uvesti u ekipu." data-en="Easygoing get-togethers for curious people who want more play, laughter and new faces. Come on your own. We’ll help you find your people.">Opuštena okupljanja za radoznale ljude koji žele više igre, smeha i novih poznanstava. Slobodno dođi samostalno. Mi ćemo te uvesti u ekipu.</p>
+        <div class="hero-actions">
+          <a class="button" href="#pitanja"><span data-sr="Upoznaj ajde.rs" data-en="Meet ajde.rs">Upoznaj ajde.rs</span><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M8 3l5 5-5 5" stroke="currentColor" stroke-width="1.5"/></svg></a>
+          <a class="text-link" href="#o-nama" data-sr="Naša priča" data-en="Our story">Naša priča</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-label="Detalji za jedno lepo okupljanje">
+        <span class="art-star" aria-hidden="true">✳</span>
+        <span class="hand-note art-note" data-sr="nova ekipa!" data-en="new friends!">nova ekipa!</span>
+        <div class="photo photo-main"><img src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Prijatelji dele hranu oko zajedničkog stola" fetchpriority="high"></div>
+        <div class="photo photo-small"><img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&amp;fit=crop&amp;w=700&amp;q=85" alt="Šareno postavljen sto spreman za druženje" loading="lazy"></div>
+        <div class="photo photo-detail"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&amp;fit=crop&amp;w=500&amp;q=85" alt="Hrana za deljenje" loading="lazy"></div>
+      </div>
+      <span class="hand-note hero-note" data-sr="dođi sam/a :)" data-en="come solo :)">dođi sam/a :)</span>
+    </section>
+
+    <section class="manifesto" aria-label="Manifest">
+      <div class="eyebrow" data-sr="Mali podsetnik" data-en="A little reminder">Mali podsetnik</div>
+      <blockquote data-sr="Odraslima nedostaje više igre." data-en="Grown-ups need more play.">Odraslima nedostaje više igre.</blockquote>
+    </section>
+
+    <section class="section wrap mission" id="o-nama">
+      <div>
+        <div class="eyebrow" data-sr="Zašto ovo postoji" data-en="Why we’re here">Zašto ovo postoji</div>
+        <h2 class="section-title" style="font:500 clamp(39px,5vw,58px)/1.04 var(--serif); margin:12px 0 20px" data-sr="Neke ljude tek treba da upoznaš." data-en="Some people are still waiting to meet you.">Neke ljude tek treba da upoznaš.</h2>
+        <p class="mission-copy" data-sr="Verujemo da odraslima nedostaje više prilika da se upoznaju prirodno, kroz igru, smeh i zajednička iskustva. Zato stvaramo okupljanja na kojima je lako doći sam, uključiti se i upoznati ljude koji takođe žele više radosti, spontanosti i pripadnosti." data-en="We believe grown-ups need more chances to meet naturally, through play, laughter and shared experiences. So we’re creating get-togethers where it feels easy to come alone, join in and meet people who also want more joy, spontaneity and belonging.">Verujemo da odraslima nedostaje više prilika da se upoznaju prirodno, kroz igru, smeh i zajednička iskustva. Zato stvaramo okupljanja na kojima je lako doći sam, uključiti se i upoznati ljude koji takođe žele više radosti, spontanosti i pripadnosti.</p>
+      </div>
+      <div class="mission-stamp">
+        <p data-sr="Jedna dobra bleja. Pa ćemo videti." data-en="One really good hangout. Then we’ll see.">Jedna dobra bleja.<br>Pa ćemo videti.</p>
+        <span class="hand-note" data-sr="pa kud nas odvede :)" data-en="let’s see where it goes :)">pa kud nas odvede :)</span>
+      </div>
+    </section>
+
+    <section class="values" id="vrednosti">
+      <div class="wrap">
+        <div class="section-heading">
+          <div><div class="eyebrow" data-sr="Kako želimo da se osećaš" data-en="How we want it to feel">Kako želimo da se osećaš</div><h2 data-sr="Naše male, važne stvari." data-en="Our small, important things.">Naše male, važne stvari.</h2></div>
+          <p data-sr="Nema pravilnog načina da budeš deo ekipe. Ima samo par stvari koje čuvamo jedni za druge." data-en="There’s no right way to be part of the group. Just a few things we look after for one another.">Nema pravilnog načina da budeš deo ekipe. Ima samo par stvari koje čuvamo jedni za druge.</p>
+        </div>
+        <div class="value-grid">
+          <article class="value"><span class="value-number">01</span><h3 data-sr="Igra" data-en="Play">Igra</h3><p data-sr="Ne moramo uvek da budemo ozbiljni, savršeni ili produktivni." data-en="We don’t have to be serious, perfect or productive all the time.">Ne moramo uvek da budemo ozbiljni, savršeni ili produktivni.</p></article>
+          <article class="value"><span class="value-number">02</span><h3 data-sr="Radoznalost" data-en="Curiosity">Radoznalost</h3><p data-sr="Dolazimo otvoreni za nova poznanstva i nešto što još nismo probali." data-en="We show up open to new people and things we haven’t tried yet.">Dolazimo otvoreni za nova poznanstva i nešto što još nismo probali.</p></article>
+          <article class="value"><span class="value-number">03</span><h3 data-sr="Uključivanje" data-en="Inclusion">Uključivanje</h3><p data-sr="Pravimo mesta u razgovoru i pazimo da niko ne ostane sa strane." data-en="We make room in the conversation and look out for anyone left on the edge.">Pravimo mesta u razgovoru i pazimo da niko ne ostane sa strane.</p></article>
+          <article class="value"><span class="value-number">04</span><h3 data-sr="Poštovanje" data-en="Respect">Poštovanje</h3><p data-sr="Poštujemo granice, privatnost i različita iskustva." data-en="We respect boundaries, privacy and different experiences.">Poštujemo granice, privatnost i različita iskustva.</p></article>
+          <article class="value"><span class="value-number">05</span><h3 data-sr="Prisutnost" data-en="Being here">Prisutnost</h3><p data-sr="Telefon nije zabranjen. Samo želimo da vreme provedemo zajedno." data-en="Phones aren’t banned. We just want to spend this time together.">Telefon nije zabranjen. Samo želimo da vreme provedemo zajedno.</p></article>
+          <article class="value"><span class="value-number">06</span><h3 data-sr="Lakoća" data-en="Ease">Lakoća</h3><p data-sr="Ne moraš da impresioniraš, budeš najzanimljiviji ili govoriš više nego što želiš." data-en="No need to impress anyone, be the most interesting person or talk more than you want.">Ne moraš da impresioniraš, budeš najzanimljiviji ili govoriš više nego što želiš.</p></article>
+          <article class="value"><span class="value-number">07</span><h3 data-sr="Bez pritiska" data-en="No pressure">Bez pritiska</h3><p data-sr="Ne duguješ nikome kontakt, fotografiju, privatnu priču ili feedback." data-en="You don’t owe anyone your contact, a photo, a personal story or feedback.">Ne duguješ nikome kontakt, fotografiju, privatnu priču ili feedback.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap founders">
+      <div class="founder-image">
+        <img src="zeljka%20i%20andrijana.jpg" alt="Andrijana i Željka zajedno na kajaku pri zalasku sunca" loading="lazy">
+        <span class="hand-note" data-sr="skoro 20 godina drugarice" data-en="friends for almost 20 years">skoro 20 godina drugarice</span>
+      </div>
+      <div class="founder-copy">
+        <div class="eyebrow" data-sr="Dve drugarice, jedna ideja" data-en="Two friends, one idea">Dve drugarice, jedna ideja</div>
+        <h2 data-sr="Ćao, mi smo Andrijana i Željka." data-en="Hi, we’re Andrijana and Željka.">Ćao, mi smo Andrijana i Željka.</h2>
+        <p data-sr="Poznajemo se skoro 20 godina. Volimo druženje, spontane planove, putovanja, knjige, dobru hranu, trening i sve ono zbog čega se obična nedelja malo više pamti." data-en="We’ve known each other for almost 20 years. We love getting together, spontaneous plans, travel, books, good food, a workout and all the things that make an ordinary week feel memorable.">Poznajemo se skoro 20 godina. Volimo druženje, spontane planove, putovanja, knjige, dobru hranu, trening i sve ono zbog čega se obična nedelja malo više pamti.</p>
+        <p data-sr="Shvatile smo da je u odraslom životu sve teže spontano upoznati nove ljude i pronaći ekipu sa kojom možeš nešto da probaš prvi put. Zato pravimo community kakav i same želimo: sa više igre, smeha, prisutnosti i lakog povezivanja." data-en="We realised it gets harder to meet new people spontaneously as an adult, and to find a crew to try something new with. So we’re making the kind of community we’d want to join ourselves: with more play, laughter, presence and easy connection.">Shvatile smo da je u odraslom životu sve teže spontano upoznati nove ljude i pronaći ekipu sa kojom možeš nešto da probaš prvi put. Zato pravimo community kakav i same želimo: sa više igre, smeha, prisutnosti i lakog povezivanja.</p>
+        <div class="founder-names"><span>Andrijana</span><span>Željka</span></div>
+      </div>
+    </section>
+
+    <section class="faq-section" id="pitanja">
+      <div class="wrap faq-layout">
+        <div class="faq-intro">
+          <div class="eyebrow" data-sr="Pitanja koja smo i same imale" data-en="Things we wondered too">Pitanja koja smo i same imale</div>
+          <h2 data-sr="Pre nego što kažeš „ajde“." data-en="Before you say “let’s”.">Pre nego što kažeš „ajde“.</h2>
+          <p data-sr="Skroz je normalno imati pitanja. Evo nekoliko odgovora, bez sitnih slova." data-en="It’s completely normal to have questions. Here are a few answers, no fine print.">Skroz je normalno imati pitanja. Evo nekoliko odgovora, bez sitnih slova.</p>
+        </div>
+        <div class="faq-list">
+          <div class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-1"><span data-sr="Mogu li da dođem samostalno?" data-en="Can I come on my own?">Mogu li da dođem samostalno?</span><span aria-hidden="true">+</span></button>
+            <div class="faq-answer" id="faq-1" hidden data-sr="Naravno. Zapravo, baš zato ovo pravimo. Upoznaćemo te sa ekipom i pomoći da prvi razgovor ne bude najteži deo večeri." data-en="Absolutely. That’s actually why we’re making this. We’ll introduce you to the group and help make sure the first conversation isn’t the hardest part of the evening.">Naravno. Zapravo, baš zato ovo pravimo. Upoznaćemo te sa ekipom i pomoći da prvi razgovor ne bude najteži deo večeri.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-2"><span data-sr="Moram li da budem ekstrovert?" data-en="Do I need to be an extrovert?">Moram li da budem ekstrovert?</span><span aria-hidden="true">+</span></button>
+            <div class="faq-answer" id="faq-2" hidden data-sr="Ne moraš. Ne očekujemo da budeš najglasnija osoba u prostoriji. Dovoljno je da budeš radoznao/radoznala i da učestvuješ onoliko koliko ti prija." data-en="Nope. We don’t expect you to be the loudest person in the room. Just bring a little curiosity and join in as much as feels good to you.">Ne moraš. Ne očekujemo da budeš najglasnija osoba u prostoriji. Dovoljno je da budeš radoznao/radoznala i da učestvuješ onoliko koliko ti prija.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-3"><span data-sr="Kako pravite početne grupe?" data-en="How do you make the first groups?">Kako pravite početne grupe?</span><span aria-hidden="true">+</span></button>
+            <div class="faq-answer" id="faq-3" hidden data-sr="Naš prvi algoritam smo nas dve. Na osnovu kratke prijave napravićemo početne grupe tako da nikome prvi razgovor ne bude najteži deo večeri. Tokom događaja grupe će se mešati, a ostalo prepuštamo spontanosti." data-en="Our first algorithm is the two of us. From a short sign-up, we’ll make the first groups so the first conversation isn’t the hardest part of the evening. Groups will mix during the event, and we’ll leave the rest to spontaneity.">Naš prvi algoritam smo nas dve. Na osnovu kratke prijave napravićemo početne grupe tako da nikome prvi razgovor ne bude najteži deo večeri. Tokom događaja grupe će se mešati, a ostalo prepuštamo spontanosti.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-4"><span data-sr="Da li moram da delim kontakt ili da se fotografišem?" data-en="Do I have to share my contact or be photographed?">Da li moram da delim kontakt ili da se fotografišem?</span><span aria-hidden="true">+</span></button>
+            <div class="faq-answer" id="faq-4" hidden data-sr="Ne. Ne moraš da deliš kontakt, fotografiju, privatnu priču ni feedback. Fotografisaćemo atmosferu i zajedničke trenutke, bez insistiranja na pojedinačnim snimcima i izjavama." data-en="No. You never have to share your contact, a photo, a personal story or feedback. We’ll capture the atmosphere and shared moments, without pushing individual shots or testimonials.">Ne. Ne moraš da deliš kontakt, fotografiju, privatnu priču ni feedback. Fotografisaćemo atmosferu i zajedničke trenutke, bez insistiranja na pojedinačnim snimcima i izjavama.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-5"><span data-sr="Šta se zapravo radi na jednoj bleji?" data-en="What actually happens at a hangout?">Šta se zapravo radi na jednoj bleji?</span><span aria-hidden="true">+</span></button>
+            <div class="faq-answer" id="faq-5" hidden data-sr="Za početak: upoznavanje bez neprijatnog networkinga, neke lake igre, dobra klopa i prostor da razgovor krene svojim tokom. Detalje pilot-događaja objavljujemo uskoro." data-en="To start: meeting people without awkward networking, a few easy games, good food and room for conversation to find its own rhythm. We’ll share the pilot event details soon.">Za početak: upoznavanje bez neprijatnog networkinga, neke lake igre, dobra klopa i prostor da razgovor krene svojim tokom. Detalje pilot-događaja objavljujemo uskoro.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing wrap">
+      <div class="eyebrow" data-sr="Mali korak je dovoljan" data-en="A small step is enough">Mali korak je dovoljan</div>
+      <h2 data-sr="Kad smo prestali da se igramo?" data-en="When did we stop playing?"><em>„Kad smo prestali</em> da se igramo?“</h2>
+      <p data-sr="Ne znamo još dokle će nas ovo odvesti. Za početak želimo da okupimo malu grupu ljudi i napravimo jednu stvarno dobru bleju." data-en="We don’t know where this will take us yet. For now, we want to bring a small group together and make one really good hangout.">Ne znamo još dokle će nas ovo odvesti. Za početak želimo da okupimo malu grupu ljudi i napravimo jednu stvarno dobru bleju.</p>
+      <a class="button" href="#pitanja"><span data-sr="Pogledaj pitanja" data-en="Read the FAQ">Pogledaj pitanja</span><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M8 3l5 5-5 5" stroke="currentColor" stroke-width="1.5"/></svg></a>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap footer-inner"><a class="wordmark" href="#top">ajde<span>.</span>rs</a><span data-sr="Za radoznale ljude i više „ajde“ trenutaka." data-en="For curious people and more “let’s” moments.">Za radoznale ljude i više „ajde“ trenutaka.</span><span class="footer-note" data-sr="vidimo se :)" data-en="see you soon :)">vidimo se :)</span></div>
+  </footer>
+  <script>
+    const languageButton = document.querySelector('.lang-toggle');
+    const translatableElements = document.querySelectorAll('[data-sr][data-en]');
+    let currentLanguage = 'sr';
+
+    languageButton.addEventListener('click', () => {
+      currentLanguage = currentLanguage === 'sr' ? 'en' : 'sr';
+      document.documentElement.lang = currentLanguage;
+      translatableElements.forEach((element) => {
+        element.innerHTML = element.dataset[currentLanguage];
+      });
+      languageButton.textContent = currentLanguage === 'sr' ? 'EN' : 'SR';
+      languageButton.setAttribute('aria-label', currentLanguage === 'sr' ? 'Switch to English' : 'Prebaci na srpski');
+      document.title = currentLanguage === 'sr' ? 'ajde.rs — Za više „ajde“ u životu' : 'ajde.rs — More “let’s” in life';
+      document.querySelector('.nav').setAttribute('aria-label', currentLanguage === 'sr' ? 'Glavna navigacija' : 'Main navigation');
+    });
+
+    document.querySelectorAll('.faq-question').forEach((question) => {
+      question.addEventListener('click', () => {
+        const isExpanded = question.getAttribute('aria-expanded') === 'true';
+        question.setAttribute('aria-expanded', String(!isExpanded));
+        document.getElementById(question.getAttribute('aria-controls')).hidden = isExpanded;
+      });
+    });
+  </script>
+</body>
+</html>
