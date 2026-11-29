@@ -62,14 +62,14 @@
     .menu-toggle[aria-expanded="true"] .menu-line-middle { opacity: 0; }
     .menu-toggle[aria-expanded="true"] .menu-line-bottom { transform: translateY(-5px) rotate(-45deg); }
     .site-menu {
-      position: absolute; z-index: 20; top: calc(100% + 8px); right: 0; width: 224px;
-      padding: 8px; border: 1px solid var(--ink); background: var(--paper);
-      box-shadow: 4px 4px 0 var(--ink);
+      position: absolute; z-index: 20; top: calc(100% + 10px); right: 0; width: min(176px, calc(100vw - 36px));
+      padding: 6px; border: 1px solid rgba(32,35,31,.1); border-radius: 8px; background: var(--paper);
+      box-shadow: 0 12px 30px rgba(32,35,31,.15);
     }
     .site-menu[hidden] { display: none; }
-    .site-menu a { display: block; padding: 11px 12px; text-decoration: none; font-size: 13px; }
-    .site-menu a:hover { background: var(--green); }
-    .site-menu .lang-toggle { width: 100%; height: 40px; justify-items: start; margin-top: 6px; padding: 0 12px; border: 0; border-radius: 0; background: transparent; box-shadow: none; font-size: 13px; }
+    .site-menu a { display: flex; min-height: 40px; align-items: center; padding: 9px 10px; border-radius: 6px; text-decoration: none; font-size: 13px; transition: transform .18s, background .18s; }
+    .site-menu a:hover { transform: translateX(2px); background: var(--green); }
+    .site-menu .lang-toggle { width: 100%; height: 36px; justify-items: start; margin-top: 4px; padding: 0 10px; border: 0; border-radius: 0; background: transparent; box-shadow: none; font-size: 13px; }
     .site-menu .lang-toggle:hover { transform: none; box-shadow: none; background: transparent; color: var(--ink); text-decoration: underline; text-decoration-color: var(--red); text-underline-offset: 4px; }
     .lang-toggle {
       display: grid; place-items: center; min-width: 42px; height: 42px; padding: 0 10px;
@@ -85,7 +85,7 @@
       grid-template-columns: 1.03fr .97fr;
       align-items: center;
       gap: 48px;
-      padding-block: 74px 85px;
+      padding-block: 54px 85px;
       position: relative;
     }
     .eyebrow { font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; font-weight: 700; }
@@ -95,6 +95,7 @@
       font-family: var(--serif); font-size: clamp(58px, 7.3vw, 94px);
       line-height: .96; font-weight: 500; letter-spacing: 0;
     }
+    .hero h1 { margin-top: 0; }
     h1 em { color: var(--red); font-weight: 500; }
     .hero-copy { max-width: 450px; font-size: 16px; line-height: 1.7; }
     .hero-actions { display: flex; align-items: center; gap: 18px; margin-top: 28px; }
@@ -200,7 +201,7 @@
     @media (max-width: 760px) {
       .wrap { width: min(100% - 36px, 560px); }
       .topbar { height: 66px; }
-      .hero { display: flex; flex-direction: column; align-items: stretch; gap: 30px; padding-block: 61px 63px; }
+      .hero { display: flex; flex-direction: column; align-items: stretch; gap: 30px; padding-block: 28px 63px; }
       h1 { font-size: clamp(58px, 16vw, 82px); }
       .hero-copy { font-size: 15px; }
       .hero-art { min-height: 360px; margin-inline: -2px; }
@@ -263,7 +264,6 @@
   <main id="home-view">
     <section class="hero wrap" id="top" aria-labelledby="hero-title">
       <div class="hero-content">
-        <div class="eyebrow" data-sr="Nova ekipa · Beograd" data-en="New people · Belgrade">Nova ekipa · Beograd</div>
         <h1 id="hero-title" data-sr="Za više <em>„ajde“</em> u životu." data-en="More <em>“let’s”</em> in life.">Za više <em>„ajde“</em> u životu.</h1>
         <p class="hero-copy" data-sr="Opuštena okupljanja za radoznale ljude koji žele više igre, smeha i novih poznanstava. Slobodno dođi samostalno. Mi ćemo te uvesti u ekipu." data-en="Easygoing get-togethers for curious people who want more play, laughter and new faces. Come on your own. We’ll help you find your people.">Opuštena okupljanja za radoznale ljude koji žele više igre, smeha i novih poznanstava. Slobodno dođi samostalno. Mi ćemo te uvesti u ekipu.</p>
         <div class="hero-actions">
@@ -273,7 +273,7 @@
       </div>
       <div class="hero-art" aria-label="Detalji za jedno lepo okupljanje">
         <span class="art-star" aria-hidden="true">✳</span>
-        <span class="hand-note art-note" data-sr="nova ekipa!" data-en="new friends!">nova ekipa!</span>
+        <span class="hand-note art-note" data-sr="igra nas spaja!" data-en="play brings us together!">igra nas spaja!</span>
         <div class="photo photo-main"><img src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Prijatelji dele hranu oko zajedničkog stola" fetchpriority="high"></div>
         <div class="photo photo-small"><img src="Image%20(6).jpg" alt="Priprema tiramisua i kafe za druženje" loading="lazy"></div>
         <div class="photo photo-detail"><img src="Image%20(5).jpg" alt="Pločice za društvenu igru na stolu" loading="lazy"></div>
@@ -294,7 +294,7 @@
       </div>
       <div class="mission-stamp">
         <p data-sr="Jedno dobro druženje. Pa ćemo videti." data-en="One really good get-together. Then we’ll see.">Jedno dobro druženje.<br>Pa ćemo videti.</p>
-        <span class="hand-note" data-sr="pa kud nas odvede :)" data-en="let’s see where it goes :)">pa kud nas odvede :)</span>
+        <span class="hand-note" data-sr="i ti si deo priče :)" data-en="you’re part of the story too :)">i ti si deo priče :)</span>
       </div>
     </section>
 
@@ -302,7 +302,7 @@
       <div class="wrap">
         <div class="section-heading">
           <div><div class="eyebrow" data-sr="Kako želimo da se osećaš" data-en="How we want it to feel">Kako želimo da se osećaš</div><h2 data-sr="Naše male, važne stvari." data-en="Our small, important things.">Naše male, važne stvari.</h2></div>
-          <p data-sr="Nema pravilnog načina da budeš deo ekipe. Ima samo par stvari koje čuvamo jedni za druge." data-en="There’s no right way to be part of the group. Just a few things we look after for one another.">Nema pravilnog načina da budeš deo ekipe. Ima samo par stvari koje čuvamo jedni za druge.</p>
+          <p data-sr="Nema pravilnog načina da budeš deo ekipe. Ima samo par stvari koje cenimo i koje želimo da negujemo zajedno." data-en="There’s no right way to be part of the group. Just a few things we value and want to nurture together.">Nema pravilnog načina da budeš deo ekipe. Ima samo par stvari koje cenimo i koje želimo da negujemo zajedno.</p>
         </div>
         <div class="value-grid">
           <article class="value"><span class="value-number">01</span><h3 data-sr="Igra" data-en="Play">Igra</h3><p data-sr="Ne moramo uvek da budemo ozbiljni, savršeni ili produktivni." data-en="We don’t have to be serious, perfect or productive all the time.">Ne moramo uvek da budemo ozbiljni, savršeni ili produktivni.</p></article>
